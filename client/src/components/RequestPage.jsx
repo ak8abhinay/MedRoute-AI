@@ -50,7 +50,7 @@ export default function RequestPage() {
         const { latitude, longitude } = pos.coords;
         setGeoBusy(false);
         if (!isInServiceArea(latitude, longitude)) {
-          setGeoError("Your location is outside our service area (Hyderabad). If this is an emergency, call 112.");
+          setGeoError("Your location is outside our service area (Hyderabad). If this is an emergency, call 108.");
           return;
         }
         setPlace({
@@ -106,7 +106,7 @@ export default function RequestPage() {
     <div className="patient-wrap">
       <div className="patient-card">
         <div className="notice">
-          <strong>In a real emergency, call 112.</strong> This is a demonstration project and is not connected to real
+          <strong>In a real emergency, call 108.</strong> This is a demonstration project and is not connected to real
           emergency services.
         </div>
 

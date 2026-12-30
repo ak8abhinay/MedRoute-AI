@@ -21,11 +21,11 @@ export const createPublicRequest = async (payload) => {
       body: JSON.stringify(payload),
     });
   } catch {
-    throw new Error("Could not reach the server. If this is an emergency, call 112.");
+    throw new Error("Could not reach the server. If this is an emergency, call 108.");
   }
   const data = await readJson(res);
   if (!res.ok) {
-    throw new Error(data?.error || `Could not submit the request (${res.status}). If this is an emergency, call 112.`);
+    throw new Error(data?.error || `Could not submit the request (${res.status}). If this is an emergency, call 108.`);
   }
   return data;
 };

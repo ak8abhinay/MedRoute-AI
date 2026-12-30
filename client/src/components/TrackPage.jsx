@@ -142,7 +142,7 @@ export default function TrackPage() {
         <div className="patient-card">
           <div className="patient-panel">
             <h1>Request not found</h1>
-            <p>This tracking link is invalid or has expired. If you still need help, call <strong>112</strong>.</p>
+            <p>This tracking link is invalid or has expired. If you still need help, call <strong>108</strong>.</p>
             <Link to="/">Make a new request</Link>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function TrackPage() {
             {copied ? "Link copied" : "Copy tracking link"}
           </button>
           <p className="muted">
-            Keep this link private. Anyone who has it can see this request until it expires. If things get worse, call 112.
+            Keep this link private. Anyone who has it can see this request until it expires. If things get worse, call 108.
           </p>
         </div>
 
