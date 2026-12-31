@@ -13,6 +13,7 @@ import "./models/medicalCrew.js";
 import "./models/hospital.js";
 import "./models/gps.js";
 import "./models/user.js";
+import { FleetManager } from "./simulator/fleetManager.js";
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   logger.error("JWT_SECRET must be set and at least 32 characters. Refusing to start.");
@@ -41,6 +42,12 @@ const startServer = async () => {
 
     server.listen(PORT, () => {
       logger.info(`MedRoute AI backend listening on port ${PORT}`);
+
+      const fleetManager = new FleetManager();
+
+      fleetManager.start().catch((err) => {
+        logger.error("Simulator failed to start", { error: err.message });
+      });
     });
   } catch (err) {
     logger.error("Failed to start server", { error: err.message });
