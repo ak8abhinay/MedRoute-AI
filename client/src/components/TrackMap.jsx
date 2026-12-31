@@ -1,17 +1,8 @@
 import { useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from "react-leaflet";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { createMapIcon } from "../utils/mapIcons";
 
-const divIcon = (color, shape = "circle") =>
-  L.divIcon({
-    className: "",
-    html: `<div style="background:${color};width:18px;height:18px;border-radius:${
-      shape === "circle" ? "50%" : "3px"
-    };border:2px solid white;box-shadow:0 0 4px rgba(0,0,0,.5);"></div>`,
-    iconSize: [18, 18],
-    iconAnchor: [9, 9],
-  });
 
 // Re-fit the view only when the set of known points GROWS (you only ->
 // plus the ambulance -> plus the hospital). Re-fitting on every 5-second
@@ -61,21 +52,21 @@ export default function TrackMap({ view }) {
         />
       )}
 
-      <Marker position={patient} icon={divIcon("#dc2626", "square")}>
+      <Marker position={patient} icon={createMapIcon("home", "#dc2626")}>
         <Popup>Your location</Popup>
       </Marker>
 
       {ambulance && (
-        <Marker position={ambulance} icon={divIcon("#2563eb", "circle")}>
+        <Marker position={ambulance} icon={createMapIcon("ambulance", "#2563eb")}>
           <Popup>Ambulance {view.ambulance.number}</Popup>
         </Marker>
       )}
 
-      {hospital && (
-        <Marker position={hospital} icon={divIcon("#1f2937", "square")}>
-          <Popup>{view.hospital.name}</Popup>
-        </Marker>
-      )}
+     {hospital && (
+      <Marker position={hospital} icon={createMapIcon("hospital", "#1f2937")}>
+        <Popup>{view.hospital.name}</Popup>
+      </Marker>
+     )}
     </MapContainer>
   );
 }

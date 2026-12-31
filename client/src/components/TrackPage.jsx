@@ -179,14 +179,11 @@ export default function TrackPage() {
         </div>
 
         {view.status !== "cancelled" && (
-          <div className="patient-panel">
-            <TrackMap view={view} />
             <div className="legend muted">
-              <span>■ You</span>
-              <span>● Ambulance</span>
-              <span>■ Hospital (dark)</span>
+              <span>🏠 Patient</span>
+              <span>🚑 Ambulance</span>
+              <span>🏥 Hospital</span>
             </div>
-          </div>
         )}
 
         <div className="patient-panel">
