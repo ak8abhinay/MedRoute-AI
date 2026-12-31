@@ -11,6 +11,13 @@ MedRoute-AI is an emergency response coordination platform that helps dispatcher
 
 ## Live demo
 
+## Ambulance Movement Demo
+
+The following demonstration shows the ambulance moving in real time
+towards an emergency location using simulated GPS updates.
+
+![Ambulance Movement Demo](docs/assets/ambulance-demo.gif)
+
 | Component | URL |
 |---|---|
 | Web application | [med-route-ai-delta.vercel.app](https://med-route-ai-delta.vercel.app) |
