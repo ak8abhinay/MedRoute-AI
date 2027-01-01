@@ -33,6 +33,7 @@ towards an emergency location using simulated GPS updates.
 - Ambulance suitability scoring and automated candidate selection.
 - Hospital recommendations based on route duration, emergency severity, specialty match, and available beds.
 - OSRM-powered road-route calculation with route lines and ETA estimates displayed on the map.
+- Dockerized OSRM routing service, with its container image hosted on Docker Hub for deployment and reproducible setup.
 - Interactive ambulance, emergency, hospital, and patient-location maps using React Leaflet and OpenStreetMap tiles.
 - Location search using Nominatim to convert place names into coordinates within the configured Hyderabad service area.
 - Live ambulance location updates on the dashboard using Socket.IO.
@@ -42,6 +43,8 @@ towards an emergency location using simulated GPS updates.
 ## Architecture
 
 ![MedRoute-AI system architecture](./architecture.svg)
+
+The GPS simulator runs as a separate process (or background worker when hosted). It sends authenticated position updates to the backend through `/api/gps`; the backend persists the latest locations and broadcasts live updates through Socket.IO. The simulator is not part of the React frontend or the API server process.
 
 ## Tech stack
 
@@ -53,8 +56,19 @@ towards an emergency location using simulated GPS updates.
 | Database | MongoDB Atlas, Mongoose |
 | Machine learning | Python, FastAPI, scikit-learn, pandas, joblib |
 | Routing | OSRM, GeoJSON |
+| Containerization | Docker, Docker Hub (OSRM container image) |
 | Authentication | JWT, bcrypt |
-| Deployment | Vercel, Render |
+| Deployment | Vercel (frontend), Render (backend, OSRM and ML service), Docker (OSRM container), Docker Hub (container image); GPS simulator can run as a separate background worker |
+
+## Docker Hub
+
+- **Docker Hub Profile:** [abhinayk08](https://hub.docker.com/u/abhinayk08)
+- **OSRM Docker Image:** [medroute-osrm](https://hub.docker.com/r/abhinayk08/medroute-osrm)
+- **Image:** `docker.io/abhinayk08/medroute-osrm:v1`
+
+## Containerization and OSRM deployment
+
+OSRM is packaged and run as a Docker container. Docker Hub hosts the OSRM container image so the deployment environment can pull and run it. The backend connects to the running OSRM service through `OSRM_BASE_URL`. The OSRM container runs separately from the Node.js API and the GPS simulator.
 
 ## How it works
 
@@ -110,6 +124,7 @@ Core MongoDB models include users, ambulances, emergencies, hospitals, medical c
 - Node.js and npm
 - Python 3.10+
 - MongoDB Atlas or a MongoDB replica set (dispatch uses transactions)
+- Docker, if running OSRM locally as a container
 - An OSRM instance, local or hosted
 
 ### 1. Backend
@@ -126,7 +141,7 @@ Create a root `.env` file using the variables in [Environment variables](#enviro
 npm run dev
 ```
 
-The backend runs on `http://localhost:5000` by default.
+The backend runs on `http://localhost:5000` by default. The simulator is started separately (see [GPS simulator](#4-gps-simulator-optional-separate-process)).
 
 ### 2. Frontend
 
@@ -176,9 +191,9 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 The backend expects the ML service at `http://localhost:8000` unless `ML_SERVICE_URL` is changed. The trained model files under `ml-service/models/` must be present for prediction endpoints to load successfully.
 
-### 4. GPS simulator (optional)
+### 4. GPS simulator (optional, separate process)
 
-With the backend running and `SERVICE_API_KEY` configured, start the simulator from the repository root in another terminal:
+The simulator is a separate Node.js process. It can run locally in its own terminal or be hosted independently as a background worker. It does not need to be bundled into the frontend or started inside the API server. With the backend running and `SERVICE_API_KEY` configured, start it from the repository root:
 
 ```bash
 node server/simulator/index.js
